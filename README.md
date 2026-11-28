@@ -10,6 +10,8 @@ Requires PHP 8.4.
 |---|---|---|
 | `Reference\ObjectReference` | every product: names its objects (`fluxx:run:01JDZ4K7`) | every product, to link to another product's objects |
 | `Reference\ObjectReferenceResolverInterface` | each product, for its own references | a product showing a link: no resolver, no link |
+| `Correlation\CurrentCauseProviderInterface` | a product serving work that comes from outside (Tollbooth: the API call being served) | a product starting work, which records it as the cause (Fluxx's runs) |
+| `Correlation\CausedObjectsProviderInterface` | a product that records causes (Fluxx: the runs an object started) | the cause's product, which links to what it started (Tollbooth's call detail) |
 | `Schedule\RecurringTaskProviderInterface` | a product with maintenance tasks (Fluxx's pruning, recaps…) | Headway, which runs them instead of a host crontab |
 | `Schedule\SchedulableTargetProviderInterface` | a product or the host exposing what operators may schedule (Fluxx workflows) | Headway, which starts them on a schedule and follows what they started |
 

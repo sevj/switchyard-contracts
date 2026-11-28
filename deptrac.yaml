@@ -1,0 +1,15 @@
+deptrac:
+  paths:
+    - ./src
+  layers:
+    - name: Reference
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Reference\\.*
+    - name: Schedule
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Schedule\\.*
+  ruleset:
+    Reference: ~
+    Schedule: [Reference]

@@ -1,0 +1,42 @@
+{
+    "name": "sevj/switchyard-contracts",
+    "description": "Interfaces and value objects that let the Switchyard products work together: object references, recurring tasks and schedulable targets.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["switchyard", "contracts", "interfaces"],
+    "require": {
+        "php": "^8.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Switchyard\\Contracts\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Switchyard\\Contracts\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --no-progress",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "deptrac": "deptrac analyse --no-progress",
+        "qa": [
+            "@cs",
+            "@stan",
+            "@deptrac",
+            "@test"
+        ]
+    },
+    "require-dev": {
+        "deptrac/deptrac": "^4.7",
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.3",
+        "phpunit/phpunit": "^12.4 || ^13.4"
+    }
+}

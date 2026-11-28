@@ -1,6 +1,6 @@
 {
     "name": "sevj/switchyard-contracts",
-    "description": "Interfaces and value objects that let the Switchyard products work together: object references, recurring tasks and schedulable targets.",
+    "description": "Interfaces and value objects that let the Switchyard products work together: object references, correlation, recurring tasks, schedulable targets and signals for alerting.",
     "type": "library",
     "license": "MIT",
     "keywords": ["switchyard", "contracts", "interfaces"],

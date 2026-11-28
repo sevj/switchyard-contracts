@@ -14,7 +14,12 @@ deptrac:
       collectors:
         - type: classLike
           value: ^Switchyard\\Contracts\\Schedule\\.*
+    - name: Signal
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Signal\\.*
   ruleset:
     Correlation: [Reference]
     Reference: ~
     Schedule: [Reference]
+    Signal: [Reference]

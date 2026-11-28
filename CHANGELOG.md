@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `Correlation\CurrentCauseProviderInterface`: what causes work in this process now (the API call being
+  served), so a product starting work records its cause without the host passing it along.
+- `Correlation\CausedObjectsProviderInterface`: what a product started because of another product's object,
+  so that object's page can link to it.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

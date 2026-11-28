@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-28
+
 ### Added
 - `Signal\SignalEvent`, `Signal\SignalState` and `Signal\SignalStateProviderInterface`: what a product reports
   for alerting, as events (a run failed) or states asked again at each evaluation (no live worker, an error rate).

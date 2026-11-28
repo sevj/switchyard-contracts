@@ -23,8 +23,18 @@ reads.
 
 ## Versioning
 
-Semantic Versioning. Adding a method to an interface is a major version, so the interfaces stay
-small.
+Semantic Versioning. Every class, interface and enum under `src/` is public API, except what is marked
+`@internal` (`Signal\AlertType::assertId()`) or `@experimental`:
+
+- Adding a method to an interface, or a case to an enum, is a major version: products implement the
+  interfaces and match on the enums (Headway on `Schedule\TargetStatus`). So the interfaces stay small.
+- A value object may gain a constructor argument in a minor version, always last and optional, so
+  name the arguments you pass after the third.
+- The `Signal` namespace is `@experimental` until an alerting product ships on it: it may change in a
+  minor version, with an upgrade note in the [changelog](CHANGELOG.md).
+
+A product requires `^1.0`; the 0.x versions only added contracts, so `^0.1 || ^0.2 || ^0.3 || ^1.0`
+also works while products move to 1.0.
 
 ## License
 

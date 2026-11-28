@@ -7,6 +7,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-11-28
+
+No change to the contracts since 0.3.0: this version settles what they promise (see *Versioning* in the
+README).
+
+### Changed
+- The `Signal` namespace is marked `@experimental`: until an alerting product ships on it, it may change
+  in a minor version. Reference, Correlation and Schedule follow Semantic Versioning, enum cases included.
+
 ## [0.3.0] - 2026-11-28
 
 ### Added

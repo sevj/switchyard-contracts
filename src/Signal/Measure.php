@@ -6,6 +6,8 @@ namespace Switchyard\Contracts\Signal;
 
 /**
  * The value a state alert type reports, so that each rule sets its own threshold: "5xx rate, in %, worse above".
+ *
+ * @experimental Until an alerting product ships on them, these contracts may change in a minor version.
  */
 final readonly class Measure
 {

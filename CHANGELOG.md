@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
 ### Added
 - `Correlation\CurrentCauseProviderInterface`: what causes work in this process now (the API call being
   served), so a product starting work records its cause without the host passing it along.

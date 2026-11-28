@@ -9,6 +9,8 @@ use Switchyard\Contracts\Reference\ObjectReference;
 /**
  * Where a subject stands now for a state alert type: "credentials refused for partner salesforce", or a measure
  * such as "5xx rate of GET /catalog/products is 7.9" that a rule compares with its own threshold.
+ *
+ * @experimental Until an alerting product ships on them, these contracts may change in a minor version.
  */
 final readonly class SignalState
 {

@@ -6,6 +6,8 @@ namespace Switchyard\Contracts\Signal;
 
 /**
  * An attribute of an alert type that rules may filter on, with the values a rule editor offers.
+ *
+ * @experimental Until an alerting product ships on them, these contracts may change in a minor version.
  */
 final readonly class AlertAttribute
 {

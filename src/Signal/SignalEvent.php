@@ -9,6 +9,8 @@ use Switchyard\Contracts\Reference\ObjectReference;
 /**
  * Something that happened in a product and may deserve an alert: "run 01JDZ4K7 failed". A product dispatches it
  * through the host's event dispatcher; when no alerting product is installed, nobody listens.
+ *
+ * @experimental Until an alerting product ships on them, these contracts may change in a minor version.
  */
 final readonly class SignalEvent
 {

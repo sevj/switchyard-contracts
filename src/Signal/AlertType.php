@@ -6,6 +6,8 @@ namespace Switchyard\Contracts\Signal;
 
 /**
  * A kind of signal a product can emit, as an alert rule editor lists it.
+ *
+ * @experimental Until an alerting product ships on them, these contracts may change in a minor version.
  */
 final readonly class AlertType
 {

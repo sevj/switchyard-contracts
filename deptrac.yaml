@@ -30,9 +30,14 @@ deptrac:
       collectors:
         - type: classLike
           value: ^Switchyard\\Contracts\\Outcome\\.*
+    - name: Inbound
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Inbound\\.*
   ruleset:
     Partner: ~
     Outcome: [Partner, Reference]
+    Inbound: [Partner, Reference]
     Failure: ~
     Correlation: [Reference]
     Reference: ~

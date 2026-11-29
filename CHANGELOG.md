@@ -7,6 +7,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `Inbound` (`@experimental`): `ReceptionFeedInterface` lets a product read the receptions of another one in
+  batches (a Fluxx step reading what Tollbooth received on a source marked for pull). A consumer claims up
+  to N receptions of a source for a lease, renews the lease, streams each content with `open()`, fails the
+  ones it cannot use as it goes, then finishes once (everything it still holds is handled or failed) or
+  releases them untouched. A lease that runs out gives the receptions back. `FeedSource` (name, partner,
+  channel, label, receptions waiting) and `FeedItem` (reception id, source, received at, reference,
+  external id, content type, size, metadata) carry no content.
+
 ## [1.3.0] - 2026-11-29
 
 ### Added

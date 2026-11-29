@@ -18,6 +18,7 @@ Requires PHP 8.4.
 | `Signal\SignalStateProviderInterface` | a product with conditions to watch (Fluxx: no live worker; Tollbooth: an endpoint's error rate) | an alerting product, which asks about once a minute |
 | `Signal\AlertTypeProviderInterface` | every product emitting signals: its catalog of alert types, attributes and measures | an alerting product's rule editor |
 | `Failure\CategorizedFailure` | an exception that knows whether trying again can help (Signalbox: a partner refused the content) | a product that retries (Fluxx: a business failure stops the step's retries) |
+| `Partner\PartnerSectionProviderInterface` (`@experimental`) | each product working with partners (Tollbooth: API consumers and inbound sources; Signalbox: outbound calls), tag `switchyard.partner_section_provider` | switchyard-kit's partner page, one section per product; `Partner\PartnerKey` says what a key looks like |
 
 Register an implementation as a service; each product documents the tag or autoconfiguration it
 reads.

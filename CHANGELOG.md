@@ -7,6 +7,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-29
+
+### Added
+- `Partner` (`@experimental`): `PartnerSectionProviderInterface` lets each product add its section to the suite's
+  page about a partner (switchyard-kit), keyed by a partner key that is the same in every product
+  (`PartnerKey`, a lower-case slug). A section has a title, a tone (`PartnerTone`), facts (`PartnerFact`),
+  issues (`PartnerIssue`, with an optional `since`), a link and an optional small trend.
+
 ## [1.1.0] - 2026-11-29
 
 ### Added

@@ -7,6 +7,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-29
+
+### Added
+- `Outcome` (`@experimental`): `DeferredOutcome`, a partner's later answer to one of our sends (a mail
+  delivered or bounced, a line of an acknowledgement file), dispatched as an event. It carries the partner
+  key, the send's reference (per `OutcomeKind`: a message's Message-ID without angle brackets or its
+  X-Signalbox-Send id, a dropped file's basename, a call's job id), an `OutcomeStatus` (progress, succeeded,
+  failed; `isFinal()`), whether a failure is permanent, the partner's reason and code, the evidence, when it
+  happened, and optionally the item inside the send and the recipient it is about. `key()` is what
+  consumers deduplicate on: one reception may carry many outcomes, and a replay sends them again.
+
 ## [1.2.0] - 2026-11-29
 
 ### Added

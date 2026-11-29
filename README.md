@@ -19,6 +19,7 @@ Requires PHP 8.4.
 | `Signal\AlertTypeProviderInterface` | every product emitting signals: its catalog of alert types, attributes and measures | an alerting product's rule editor |
 | `Failure\CategorizedFailure` | an exception that knows whether trying again can help (Signalbox: a partner refused the content) | a product that retries (Fluxx: a business failure stops the step's retries) |
 | `Partner\PartnerSectionProviderInterface` (`@experimental`) | each product working with partners (Tollbooth: API consumers and inbound sources; Signalbox: outbound calls), tag `switchyard.partner_section_provider` | switchyard-kit's partner page, one section per product; `Partner\PartnerKey` says what a key looks like |
+| `Outcome\DeferredOutcome` (`@experimental`) | the inbound product (Tollbooth), dispatched through the host's event dispatcher when a partner answers a send later (an ack file, a delivery webhook), or the host itself | the outbound product (Signalbox), which attaches it to the send; `Outcome\OutcomeKind` says what the reference is per kind of send |
 
 Register an implementation as a service; each product documents the tag or autoconfiguration it
 reads.

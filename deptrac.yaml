@@ -22,7 +22,17 @@ deptrac:
       collectors:
         - type: classLike
           value: ^Switchyard\\Contracts\\Failure\\.*
+    - name: Partner
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Partner\\.*
+    - name: Outcome
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Outcome\\.*
   ruleset:
+    Partner: ~
+    Outcome: [Partner, Reference]
     Failure: ~
     Correlation: [Reference]
     Reference: ~

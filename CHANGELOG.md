@@ -8,6 +8,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- `Signal\AlertRuleLinkInterface` (`@experimental`): the alerting product gives the address of a new rule on an
+  alert type, pre-filled with some of its attributes, or null when the type is unknown or the user may not
+  create rules. Other products use it for a "Create an alert" link next to a workflow, an API or a job.
 - `Inbound` (`@experimental`): `ReceptionFeedInterface` lets a product read the receptions of another one in
   batches (a Fluxx step reading what Tollbooth received on a source marked for pull). A consumer claims up
   to N receptions of a source for a lease, renews the lease, streams each content with `open()`, fails the

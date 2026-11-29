@@ -18,7 +18,12 @@ deptrac:
       collectors:
         - type: classLike
           value: ^Switchyard\\Contracts\\Signal\\.*
+    - name: Failure
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Failure\\.*
   ruleset:
+    Failure: ~
     Correlation: [Reference]
     Reference: ~
     Schedule: [Reference]

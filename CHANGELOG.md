@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
+### Added
+- `Failure\CategorizedFailure`: an exception that says whether trying again can help (`isBusinessFailure()`). Signalbox's partner call failures implement it; Fluxx reads it to stop retrying a step whose error is a business failure.
+
 ## [1.0.0] - 2026-11-28
 
 No change to the contracts since 0.3.0: this version settles what they promise (see *Versioning* in the

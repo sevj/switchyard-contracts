@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-30
+
 ### Added
 - `Schedule\TargetFinished` (`@experimental`, 1.5): a provider dispatches it when something it started is over,
   with the reference `start()` returned and the finished `TargetStatus`. A scheduler ends its run at once

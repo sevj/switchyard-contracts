@@ -14,7 +14,7 @@ Design: `docs/design/suite.md` §3 in the switchyard repository (`../switchyard`
 - Git over SSH only (`git@github.com:sevj/switchyard-contracts.git`).
 - `CHANGELOG.md` follows Keep a Changelog 1.1.0. The branch fills `[Unreleased]` as it goes, with *Upgrade notes* whenever a product has something to do; entries are written for the product developer, in full sentences. The release commit turns `[Unreleased]` into the version with its date, then the version is tagged `vX.Y.Z`.
 - Commit messages in English, imperative mood, one concern per commit.
-- A contract comes with the product that needs it: the product's branch requires this package's branch until both are released.
+- A contract comes with the product that needs it: the product's branch declares this package's branch in its `composer.json` (`"sevj/switchyard-contracts": "dev-feature/<name> as 1.6.0"`, the version it will be released as) until both are released, so `composer install` works from a fresh clone.
 
 ## Running things
 

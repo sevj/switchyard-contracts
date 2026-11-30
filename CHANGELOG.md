@@ -8,6 +8,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- `Link` (`@experimental`): every exchange of the application, declared by the code. `LinkEnd` is an object of a
+  product (its reference), a product as a whole, a partner or a host system, written `product:type:id`,
+  `product:x`, `partner:x` or `system:x`. `LinkKind`: delivers, starts, reads, schedules, calls, sends, answers,
+  watches. `Link` joins two ends, says who declared it (a product, or `host`) and has a `key()`
+  (`from|kind|to`). Products implement `LinkProviderInterface` (the links they know without running anything)
+  and `LinkActivityProviderInterface` (what they saw go through: `LinkActivity` with counts, last exchange and
+  last failure). The attribute `Attribute\Link` declares an exchange made by a class's own code; its `from`
+  defaults to what runs the class.
 - `Signal\AlertRuleLinkInterface` (`@experimental`): the alerting product gives the address of a new rule on an
   alert type, pre-filled with some of its attributes, or null when the type is unknown or the user may not
   create rules. Other products use it for a "Create an alert" link next to a workflow, an API or a job.

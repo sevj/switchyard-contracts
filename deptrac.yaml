@@ -34,7 +34,12 @@ deptrac:
       collectors:
         - type: classLike
           value: ^Switchyard\\Contracts\\Inbound\\.*
+    - name: Link
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Link\\.*
   ruleset:
+    Link: [Partner, Reference]
     Partner: ~
     Outcome: [Partner, Reference]
     Inbound: [Partner, Reference]

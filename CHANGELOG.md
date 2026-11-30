@@ -8,6 +8,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- `Failure\RetryLaterFailure` (`@experimental`, 1.5): a `CategorizedFailure` that will pass after a known time,
+  with `retryAt()` and a `reason()` worded for people ("loopline quota (60/minute)"). Signalbox throws one when a
+  client's limit, or the partner, holds a call; Fluxx waits until `retryAt()` instead of retrying, without
+  counting a retry.
 - `Link` (`@experimental`): every exchange of the application, declared by the code. `LinkEnd` is an object of a
   product (its reference), a product as a whole, a partner or a host system, written `product:type:id`,
   `product:x`, `partner:x` or `system:x`. `LinkKind`: delivers, starts, reads, schedules, calls, sends, answers,

@@ -18,6 +18,7 @@ Requires PHP 8.4.
 | `Signal\SignalStateProviderInterface` | a product with conditions to watch (Fluxx: no live worker; Tollbooth: an endpoint's error rate) | an alerting product, which asks about once a minute |
 | `Signal\AlertTypeProviderInterface` | every product emitting signals: its catalog of alert types, attributes and measures | an alerting product's rule editor |
 | `Failure\CategorizedFailure` | an exception that knows whether trying again can help (Signalbox: a partner refused the content) | a product that retries (Fluxx: a business failure stops the step's retries) |
+| `Failure\RetryLaterFailure` (`@experimental`) | a failure that will pass after a known time: `retryAt()` and a `reason()` (Signalbox: a quota reached, a partner asking to come back later) | a product that retries (Fluxx: the step waits until `retryAt()` without counting a retry) |
 | `Partner\PartnerSectionProviderInterface` (`@experimental`) | each product working with partners (Tollbooth: API consumers and inbound sources; Signalbox: outbound calls), tag `switchyard.partner_section_provider` | switchyard-kit's partner page, one section per product; `Partner\PartnerKey` says what a key looks like |
 | `Outcome\DeferredOutcome` (`@experimental`) | the inbound product (Tollbooth), dispatched through the host's event dispatcher when a partner answers a send later (an ack file, a delivery webhook), or the host itself | the outbound product (Signalbox), which attaches it to the send; `Outcome\OutcomeKind` says what the reference is per kind of send |
 

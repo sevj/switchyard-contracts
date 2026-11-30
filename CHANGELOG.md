@@ -8,6 +8,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- `Schedule\TargetFinished` (`@experimental`, 1.5): a provider dispatches it when something it started is over,
+  with the reference `start()` returned and the finished `TargetStatus`. A scheduler ends its run at once
+  instead of on its next poll of `status()`, which stays the safety net.
 - `Failure\RetryLaterFailure` (`@experimental`, 1.5): a `CategorizedFailure` that will pass after a known time,
   with `retryAt()` and a `reason()` worded for people ("loopline quota (60/minute)"). Signalbox throws one when a
   client's limit, or the partner, holds a call; Fluxx waits until `retryAt()` instead of retrying, without

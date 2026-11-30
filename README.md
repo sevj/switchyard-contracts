@@ -14,10 +14,12 @@ Requires PHP 8.4.
 | `Correlation\CausedObjectsProviderInterface` | a product that records causes (Fluxx: the runs an object started) | the cause's product, which links to what it started (Tollbooth's call detail) |
 | `Schedule\RecurringTaskProviderInterface` | a product with maintenance tasks (Fluxx's pruning, recaps…) | Headway, which runs them instead of a host crontab |
 | `Schedule\SchedulableTargetProviderInterface` | a product or the host exposing what operators may schedule (Fluxx workflows) | Headway, which starts them on a schedule and follows what they started |
+| `Schedule\TargetFinished` | a schedulable target's provider, dispatched through the host's event dispatcher when what it started is over (Fluxx: a run ended) | a scheduler (Headway), which ends its run at once instead of on its next poll |
 | `Signal\SignalEvent` | a product, dispatched through the host's event dispatcher when something happens (Fluxx: a run failed) | an alerting product (Flagman), which listens for it |
 | `Signal\SignalStateProviderInterface` | a product with conditions to watch (Fluxx: no live worker; Tollbooth: an endpoint's error rate) | an alerting product, which asks about once a minute |
 | `Signal\AlertTypeProviderInterface` | every product emitting signals: its catalog of alert types, attributes and measures | an alerting product's rule editor |
 | `Failure\CategorizedFailure` | an exception that knows whether trying again can help (Signalbox: a partner refused the content) | a product that retries (Fluxx: a business failure stops the step's retries) |
+| `Failure\RetryLaterFailure` (`@experimental`) | a failure that will pass after a known time: `retryAt()` and a `reason()` (Signalbox: a quota reached, a partner asking to come back later) | a product that retries (Fluxx: the step waits until `retryAt()` without counting a retry) |
 | `Partner\PartnerSectionProviderInterface` (`@experimental`) | each product working with partners (Tollbooth: API consumers and inbound sources; Signalbox: outbound calls), tag `switchyard.partner_section_provider` | switchyard-kit's partner page, one section per product; `Partner\PartnerKey` says what a key looks like |
 | `Outcome\DeferredOutcome` (`@experimental`) | the inbound product (Tollbooth), dispatched through the host's event dispatcher when a partner answers a send later (an ack file, a delivery webhook), or the host itself | the outbound product (Signalbox), which attaches it to the send; `Outcome\OutcomeKind` says what the reference is per kind of send |
 

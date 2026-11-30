@@ -7,6 +7,35 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-30
+
+### Added
+- `Schedule\TargetFinished` (`@experimental`, 1.5): a provider dispatches it when something it started is over,
+  with the reference `start()` returned and the finished `TargetStatus`. A scheduler ends its run at once
+  instead of on its next poll of `status()`, which stays the safety net.
+- `Failure\RetryLaterFailure` (`@experimental`, 1.5): a `CategorizedFailure` that will pass after a known time,
+  with `retryAt()` and a `reason()` worded for people ("loopline quota (60/minute)"). Signalbox throws one when a
+  client's limit, or the partner, holds a call; Fluxx waits until `retryAt()` instead of retrying, without
+  counting a retry.
+- `Link` (`@experimental`): every exchange of the application, declared by the code. `LinkEnd` is an object of a
+  product (its reference), a product as a whole, a partner or a host system, written `product:type:id`,
+  `product:x`, `partner:x` or `system:x`. `LinkKind`: delivers, starts, reads, schedules, calls, sends, answers,
+  watches. `Link` joins two ends, says who declared it (a product, or `host`) and has a `key()`
+  (`from|kind|to`). Products implement `LinkProviderInterface` (the links they know without running anything)
+  and `LinkActivityProviderInterface` (what they saw go through: `LinkActivity` with counts, last exchange and
+  last failure). The attribute `Attribute\Link` declares an exchange made by a class's own code; its `from`
+  defaults to what runs the class.
+- `Signal\AlertRuleLinkInterface` (`@experimental`): the alerting product gives the address of a new rule on an
+  alert type, pre-filled with some of its attributes, or null when the type is unknown or the user may not
+  create rules. Other products use it for a "Create an alert" link next to a workflow, an API or a job.
+- `Inbound` (`@experimental`): `ReceptionFeedInterface` lets a product read the receptions of another one in
+  batches (a Fluxx step reading what Tollbooth received on a source marked for pull). A consumer claims up
+  to N receptions of a source for a lease, renews the lease, streams each content with `open()`, fails the
+  ones it cannot use as it goes, then finishes once (everything it still holds is handled or failed) or
+  releases them untouched. A lease that runs out gives the receptions back. `FeedSource` (name, partner,
+  channel, label, receptions waiting) and `FeedItem` (reception id, source, received at, reference,
+  external id, content type, size, metadata) carry no content.
+
 ## [1.3.0] - 2026-11-29
 
 ### Added

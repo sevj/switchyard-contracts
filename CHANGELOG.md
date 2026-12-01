@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-01
+
 ### Added
 - `Correlation\CurrentWorkProviderInterface`: a cause provider whose causes are part of a larger unit of work
   implements it next to `CurrentCauseProviderInterface`, and answers with that unit of work (Fluxx: the run of the

@@ -7,6 +7,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `Correlation\CurrentWorkProviderInterface`: a cause provider whose causes are part of a larger unit of work
+  implements it next to `CurrentCauseProviderInterface`, and answers with that unit of work (Fluxx: the run of the
+  current step). A product recording causes asks the provider that gave the cause, and groups what it recorded by
+  unit of work without reading another product's ids. A provider that does not implement it has a unit of work
+  equal to its cause.
+- `Correlation\CausedFactsProviderInterface` and `CausedFact` (`@experimental`): a product tells what a unit of
+  work caused in a few short facts ("hubspot 952 calls", "12 held by the quota"), which another product writes
+  under it (the suite's activity page).
+- `Correlation\ObjectSectionProviderInterface` and `ObjectSection` (`@experimental`): a product gives its part
+  of another product's object page as data (cards with figures and a series, a table, a link), which that page
+  draws with the suite's components (Signalbox's partner calls on a Fluxx run). `SectionCard`, `SectionFact`,
+  `SectionSeries`, `SectionTable`, `SectionColumn`, `SectionRow` and `SectionCell` make it up; a series and a
+  table check their shape when built.
+- `Reference\Tone`: neutral, ok, running, warning, bad, with `worst()`, for the states and figures a product
+  hands to another one.
+- `Reference\ReferenceState` and an optional last `state` argument to `ResolvedReference`: a resolver may give
+  the object's current state ("running" for a Fluxx run), shown next to its link. A resolver that gives none is
+  shown as before.
+
 ## [1.5.0] - 2026-11-30
 
 ### Added

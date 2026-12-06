@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-06
+
 ### Added
 - `Link\CurrentOriginProviderInterface` (`@experimental`): a cause provider whose causes belong to a declared end
   implements it next to `CurrentCauseProviderInterface`, and answers with that end (Fluxx: the workflow of the

@@ -34,11 +34,16 @@ deptrac:
       collectors:
         - type: classLike
           value: ^Switchyard\\Contracts\\Inbound\\.*
+    - name: Digest
+      collectors:
+        - type: classLike
+          value: ^Switchyard\\Contracts\\Digest\\.*
     - name: Link
       collectors:
         - type: classLike
           value: ^Switchyard\\Contracts\\Link\\.*
   ruleset:
+    Digest: [Correlation, Reference]
     Link: [Partner, Reference]
     Partner: ~
     Outcome: [Partner, Reference]

@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `Digest\DigestSectionProviderInterface`, `DigestSectionType`, `DigestSection` and `DigestPeriod` (`@experimental`):
+  a product lists the sections it can give to the suite's digests, and gives one for a period as data (title, tone,
+  count, figures, cards, table and link, from the `Correlation` section blocks). A digest product (Flagman) draws
+  the sections chosen in each digest and sends it; the giving product never depends on it.
+
 ## [1.6.0] - 2026-12-01
 
 ### Added

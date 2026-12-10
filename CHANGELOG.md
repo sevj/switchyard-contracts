@@ -7,6 +7,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-10
+
 ### Added
 - `Digest\DigestSectionProviderInterface`, `DigestSectionType`, `DigestSection` and `DigestPeriod` (`@experimental`):
   a product lists the sections it can give to the suite's digests, and gives one for a period as data (title, tone,

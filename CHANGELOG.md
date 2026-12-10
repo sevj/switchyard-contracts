@@ -13,6 +13,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   count, figures, cards, table and link, from the `Correlation` section blocks). A digest product (Flagman) draws
   the sections chosen in each digest and sends it; the giving product never depends on it.
 
+## [1.7.0] - 2026-12-06
+
+### Added
+- `Link\CurrentOriginProviderInterface` (`@experimental`): a cause provider whose causes belong to a declared end
+  implements it next to `CurrentCauseProviderInterface`, and answers with that end (Fluxx: the workflow of the
+  current step). A product recording causes keeps it with each record and counts its link activity on it, one row
+  per workflow or job instead of one per run. A provider that does not implement it is resolved later, as before.
+
 ## [1.6.0] - 2026-12-01
 
 ### Added
